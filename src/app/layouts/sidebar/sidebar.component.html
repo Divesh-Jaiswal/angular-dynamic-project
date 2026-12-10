@@ -1,0 +1,60 @@
+<div class="page-sidebar">
+  <mat-list class="sidebar-list">
+    <mat-list-item
+      color="primary"
+      [routerLink]="['DASHBOARD' | absoluteRoute]"
+      routerLinkActive="active"
+    >
+      <mat-icon class="ic dashboard-ic"></mat-icon>
+      <span class="menu-name">Dashboard</span>
+    </mat-list-item>
+
+    <mat-list-item 
+      color="primary" 
+      [routerLink]="['USER_MANAGEMENT' | absoluteRoute]" 
+      routerLinkActive="active">
+      <mat-icon class="ic users-ic"></mat-icon>
+      <span class="menu-name">User Management</span>
+    </mat-list-item>
+    
+    <!-- <mat-list-item 
+      color="primary" 
+      [routerLink]="['EVENT_MANAGEMENT' | absoluteRoute]" 
+      routerLinkActive="active">
+      <mat-icon class="ic event-ic"></mat-icon>
+      <span class="menu-name">Event Management</span>
+    </mat-list-item>
+
+    <mat-list-item 
+      color="primary" 
+      routerLinkActive="active" 
+      [routerLink]="['NOTIFICATION' | absoluteRoute]">
+      <mat-icon class="ic notification-ic"></mat-icon>
+      <span class="menu-name">Notification Management</span>
+    </mat-list-item> -->
+
+    <mat-list-item 
+      color="primary" 
+      routerLinkActive="active" 
+      [routerLink]="['STATIC_CONTENT_CUSTOMER' | absoluteRoute]">
+      <mat-icon class="ic cms-ic"></mat-icon>
+      <span class="menu-name">CMS Management CUSTOMERS</span>
+    </mat-list-item>
+
+    <mat-list-item 
+    color="primary" 
+    routerLinkActive="active" 
+    [routerLink]="['STATIC_CONTENT_BUSINESS' | absoluteRoute]">
+    <mat-icon class="ic cms-ic"></mat-icon>
+    <span class="menu-name">CMS Management BUSINESS</span>
+  </mat-list-item>
+
+    <!-- <mat-list-item 
+      color="primary" 
+      routerLinkActive="active" 
+      [routerLink]="['HELP_AND_SUPPORT' | absoluteRoute]">
+      <mat-icon class="ic help-support-ic"></mat-icon>
+      <span class="menu-name"> Help & Support </span>
+    </mat-list-item> -->
+  </mat-list>
+</div>

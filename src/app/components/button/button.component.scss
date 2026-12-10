@@ -1,0 +1,90 @@
+@import '../../../scss/var';
+button{
+    min-width:80px;
+  }
+  .btndisabled{
+    opacity: 40%;
+    cursor: no-drop;
+    background: $primaryLight;
+    color: $white;
+  }
+  .default{
+    background: $white;
+    color:$primary;
+    border:solid 1px $primary;
+    height: 100%;
+    width: 100%;
+    border-radius: 16px;
+  }
+  .active{
+    background:$primary !important;
+    color:$white !important;
+    border:solid 1px $primary;
+    border-radius: 16px;
+  }
+  .login{
+    background:$primary !important;
+    color:$white !important;
+    border:solid 1px $primary !important;
+    border-radius: 16px;
+    height: 64px !important;
+    width: 462px !important;
+  }
+  .profile-pic-upload {
+    width: 100%;
+    background:$primary !important;
+    color:$white !important;
+    border:solid 1px $primary !important;
+    border-radius: 16px;
+    height: 50px !important;
+    &.remove-photo{
+      background: $white !important;
+      color:$primary !important;
+      border:solid 1px $primary !important;
+    }
+    &.w-160 {
+      width: 160px !important;
+    }
+  }
+  .table-btn {
+    background: $white !important;
+    color:$black !important;
+    border:solid 1px $black !important;
+    height: 45px !important;
+    width: 150px !important;
+    border-radius: 10px !important;
+    &.selected {
+      color:$primary !important;
+      border:solid 1px $primary !important;
+    }
+  }
+
+  @keyframes spinner {
+    to {transform: rotate(360deg);}
+  }
+   
+  .spinner:before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    margin-left: -10px;
+    border-radius: 50%;
+    border: 2px solid $white;
+    border-top-color: $primary;
+    animation: spinner .8s linear infinite;
+  }
+  a {
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 2px;
+    position: relative;
+    top: 0;
+    cursor: pointer;
+}

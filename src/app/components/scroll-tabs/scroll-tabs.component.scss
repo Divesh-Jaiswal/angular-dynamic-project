@@ -1,0 +1,18 @@
+// @import "../../../scss/var";
+// @import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
+// .tabbing_chat {
+//   display: inline-block;
+//   overflow: auto;
+//   width: 100%;
+// }
+:host ::ng-deep{
+    .mat-mdc-tab-link-container{
+        overflow-x: auto;
+        padding-bottom:10px;
+    }
+    nav{
+        button {
+            display: none !important;
+        }
+    }
+}

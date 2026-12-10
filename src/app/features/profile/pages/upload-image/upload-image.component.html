@@ -1,0 +1,90 @@
+<div class="edit-modal popup-ui">
+  <div class="popup-header">
+    <h4>{{ data.base64Url ? "Add" : "Update" }} profile image</h4>
+    <span
+      class="material-icons close-icon"
+      matTooltip="Close"
+      (click)="onNoClick()"
+      >close</span
+    >
+  </div>
+  <div class="popup-body">
+    <figure class="add-image">
+      <div class="loading-cover" *ngIf="show">
+        <app-data-loader></app-data-loader>
+      </div>
+      <img
+      [src]="
+        data.base64Url
+          ? data.base64Url
+          : storage.profileDetail.profilePicture
+          ? storage.profileDetail.profilePicture
+          : 'assets/images/svg/user-image.svg'
+      "
+      (load)="onLoad()"
+      aria-label="Upload Image"
+    />
+  <!-- <ng-container
+  *ngIf="storage.profileDetail.profilePicture ===BUCKET_URL+'undefined';else nonUndefined">
+
+  <img
+  [src]="
+     'assets/images/svg/user-image.svg'
+  "
+  aria-label="Upload Image"
+/>
+</ng-container>
+<ng-template #nonUndefined>
+  <img
+  [src]="
+    data.base64Url
+      ? data.base64Url
+      : storage.profileDetail.profilePicture
+      ? storage.profileDetail.profilePicture
+      : 'assets/images/svg/user-image.svg'
+  "
+  aria-label="Upload Image"
+/>
+
+</ng-template> -->
+   
+    </figure>
+    <ng-container *ngIf="data.base64Url; else profileImage">
+      <div class="btn-cover">
+        <app-button
+          [btnLabel]="'Add Photo'"
+          [cssClasses]="'profile-pic-upload w-160'"
+          (buttonClickEvent)="confirm()"
+        ></app-button>
+      </div>
+    </ng-container>
+
+    <ng-template #profileImage>
+      <div class="btn-cover d-flex">
+        <app-button
+          [btnLabel]="'Remove Photo'"
+          [cssClasses]="'profile-pic-upload remove-photo'"
+          (buttonClickEvent)="removeImage()"
+        ></app-button>
+        <app-upload-img
+          [isMultiSelection]="false"
+          [buttonText]="'Change Photo'"
+          [componentImageStyle]="'profile'"
+          [selectedImageFile]="selectedFile"
+          [showButtonHandler]="selectedFile ? true : false"
+          [imageFormatPngOnly]="true"
+          (sendFiles)="getSelectedFile($event)"
+          class="logo-image-upload"
+        ></app-upload-img>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- <div class="main">
+  <input (change)="onFilePicked($event)" class="custom-file-input" placeholder="Upload File" type="file" />
+  <button (click)="onFileUpload()" class="myButton">Upload File</button>
+
+  <p *ngIf="errorMsg"> Please Select file</p>
+
+</div> -->

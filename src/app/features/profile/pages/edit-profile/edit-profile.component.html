@@ -1,0 +1,187 @@
+<div class="page-profile-detail">
+  <div class="flex-row">
+    <div class="col-left">
+      <div class="profile_image_wrapper">
+        <app-lazy-image
+          class="profile-img"
+          [img]=" imagePreview || 'assets/images/svg/profile-placeholder.svg'"
+        >
+        </app-lazy-image>
+        @if (!storage.profileDetail?.profilePicture) {
+        <div class="edit-icon">
+          <app-upload-img
+            [textInfo]="
+              'Select profile picture(Optional), Max 2 MB size and supported JPEG, PNG, JPG only'
+            "
+            [isMultiSelection]="false"
+            [selectedImageFile]="selectedFile"
+            [imageFormatPngOnly]="true"
+            (sendFiles)="getSelectedFile($event)"
+            [buttonText]="'Upload'"
+            [componentImageStyle]="'profile'"
+            class="edit-icon"
+          >
+          </app-upload-img>
+        </div>
+        } @else {
+        <div class="edit-icon">
+          <app-button
+            [btnLabel]="'Upload'"
+            [cssClasses]="'profile-pic-upload'"
+            (buttonClickEvent)="imageUpload('')"
+          ></app-button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="col-right">
+    <form [formGroup]="profileForm">
+      <div class="form-in">
+        <label class="form-label">Super Admin Name*</label>
+        <mat-form-field appearance="outline">
+          <input
+            required
+            matInput
+            appNoLeadingSpace
+            autocomplete="off"
+            placeholder="Enter Full Name"
+            formControlName="name"
+            [maxlength]="limit.MAX_NAME_LENGTH"
+          />
+          <mat-error>{{
+            profileForm | errorMessage : "name" : "name"
+          }}</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="form-in" [ngClass]="{ _disabled: true }">
+        <label class="form-label">Email Address*</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            placeholder="Email "
+            required
+            formControlName="email"
+          />
+        </mat-form-field>
+      </div>
+      @if(!passwordHide){
+          <label class="changepassword" (click)="editPasswordField()">Change Password</label>
+        }
+        @if (passwordHide) {
+          <div class="form-in">
+            <label class="form-label">Current Password*</label>
+            <mat-form-field appearance="outline" class="passwordFormField">
+              <input
+                #oPass
+                matInput
+                formControlName="oldPassword"
+                [type]="hide ? 'password' : 'text'"
+                [maxlength]="limit?.MAX_PASSWORD_LENGTH"
+                (keydown.space)="$event.preventDefault()"
+                [readonly]="!passwordHide"
+              />
+              @if (passwordHide) {
+              <mat-icon class="pointer" matSuffix (click)="hide = !hide">
+                <img
+                  *ngIf="hide"
+                  src="assets/images/svg/password-hide.svg"
+                  alt="Hidden"
+                />
+                <img
+                  *ngIf="!hide"
+                  src="assets/images/svg/password-show.svg"
+                  alt="Visible"
+                />
+              </mat-icon>
+              } 
+              <!-- @if(!passwordHide){
+              <a class="changepassword bold" (click)="editPasswordField()"
+                >Change</a
+              >
+              } -->
+              <mat-error>{{
+                profileForm | errorMessage : "oldPassword" : "current password"
+              }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="form-in">
+            <label class="form-label">New Password*</label>
+            <mat-form-field appearance="outline" class="passwordFormField">
+              <input
+                #pass
+                matInput
+                required
+                formControlName="password"
+                [type]="hide1 ? 'password' : 'text'"
+                [maxlength]="limit?.MAX_PASSWORD_LENGTH"
+                (keydown.space)="$event.preventDefault()"
+              />
+              <mat-icon class="pointer" matSuffix (click)="hide1 = !hide1">
+                <img
+                  *ngIf="hide1"
+                  src="assets/images/svg/password-hide.svg"
+                  alt="Hidden"
+                />
+                <img
+                  *ngIf="!hide1"
+                  src="assets/images/svg/password-show.svg"
+                  alt="Visible"
+                />
+              </mat-icon>
+              <mat-error>{{
+                profileForm | errorMessage : "password" : "password"
+              }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="form-in">
+            <label class="form-label">Confirm Password*</label>
+            <mat-form-field appearance="outline" class="passwordFormField">
+              <input
+                #cPass
+                matInput
+                required
+                formControlName="confirmPassword"
+                [type]="hide2 ? 'password' : 'text'"
+                [maxlength]="limit?.MAX_PASSWORD_LENGTH"
+                (keydown.space)="$event.preventDefault()"
+              />
+              <mat-icon class="pointer" matSuffix (click)="hide2 = !hide2">
+                <img
+                  *ngIf="hide2"
+                  src="assets/images/svg/password-hide.svg"
+                  alt="Hidden"
+                />
+                <img
+                  *ngIf="!hide2"
+                  src="assets/images/svg/password-show.svg"
+                  alt="Visible"
+                />
+              </mat-icon>
+              <mat-error>{{
+                profileForm
+                  | errorMessage : "confirmPassword" : "confirm password"
+              }}</mat-error>
+            </mat-form-field>
+          </div>
+        }
+
+      <div class="btn-cover">
+        <app-button
+          [btnLabel]="'Cancel'"
+          [buttonWidth]="'190px'"
+          [buttonHeight]="'50px'"
+          (buttonClickEvent)="navigateToProfile()"
+        ></app-button>
+        <app-button
+          [btnLabel]="'Update'"
+          [cssClasses]="'active'"
+          [buttonWidth]="'190px'"
+          [buttonHeight]="'50px'"
+          [isDisabled]="!profileForm?.dirty || profileForm.invalid"
+          (buttonClickEvent)="profileHandler()"
+        ></app-button>
+      </div>
+    </form>
+  </div>
+</div>

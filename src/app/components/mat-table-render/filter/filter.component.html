@@ -1,0 +1,28 @@
+<div class="filter_cover">
+  <div class="filter-header">
+    <h3 class="filter-title">Filter</h3>
+    <!-- <mat-icon (click)="applyForm(false)">close</mat-icon> -->
+    <button
+      [ngClass]="!isFilterFormFilled ? 'reset' : 'enable'"
+      (click)="applyForm(false)"
+    >
+      <a>Reset</a>
+    </button>
+    <!-- <a class="reset" (click)="applyForm(false)" >Reset</a> -->
+  </div>
+  <div class="filter-body">
+    <ng-content></ng-content>
+  </div>
+  <div class="filter-actions">
+    <app-button
+      [btnLabel]="'Apply'"
+      [btnType]="'button'"
+      [cssClasses]="'active'"
+      [isDisabled]="!isFilterFormFilled"
+      [buttonWidth]="'217px'"
+      [buttonHeight]="'48px'"
+      [buttonRadius]="'6px'"
+      (buttonClickEvent)="applyForm(true)"
+    ></app-button>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="faq-modal popup-ui">
+    @if(!isApiCallInProgress){
+        <div class="close-icon">
+            <span class="material-icons" matTooltip="Close" (click)="closePopup()">close</span>
+        </div>
+    }
+    <div class="popup-header">
+        <h4>{{ edit ? "Update" : "Create new" }} FAQ</h4>
+    </div>
+    <div class="popup-body inherit pb20">
+        @if(isApiCallInProgress){
+        <div class="loader_wrap">
+            <app-data-loader></app-data-loader>
+        </div>
+        }
+        @else{
+        <form [formGroup]="faqForm" (ngSubmit)="updateContentHandler()">
+            
+            <div class="editor_wrap">
+                <label class="form-label">Question</label>
+                <quill-editor [ngClass]="{ 'disabled-input': !showBtn }" [formControlName]="stringConst.QUESTION"
+                    [readOnly]="!showBtn" #editor [modules]="modules">
+                </quill-editor>
+                
+            </div>
+            <div class="editor_wrap">
+                <label class="form-label">Answer</label>
+                <quill-editor [ngClass]="{ 'disabled-input': !showBtn }" [formControlName]="stringConst.ANSWER" [readOnly]="!showBtn"
+                    #editor [modules]="modules">
+                </quill-editor>
+            </div>
+            @if(showBtn){
+            <div class="popup-footer">
+                <div class="btn-cover p0">
+                    <button type="button" class="cancel-btn"  mat-flat-button color="primary" (click)="closePopup()"
+                      mat-dialog-close>
+                        Cancel
+                    </button>
+                    <button type="submit" class="submit-btn" mat-flat-button color="primary" 
+                        [ngClass]="{ disabled: !faqForm?.valid }">
+                        {{ edit ? "Submit" : "Add" }}
+                    </button>
+                </div>
+            </div>
+            }
+        </form>
+        }
+    </div>
+</div>

@@ -1,0 +1,98 @@
+@if (businessDetails) {
+    <div class="user-details">
+      <div class="header-wrap">
+        <h1 class="page-title">Business Details</h1>
+        <app-button
+          [btnLabel]="businessDetails.status === userStatus.INACTIVE ? (userStatus.ACTIVE | titlecase) : (userStatus.INACTIVE | titlecase)"
+          [buttonWidth]="'144px'"
+          [buttonHeight]="'48px'"
+          [buttonRadius]="'6px'"
+          [cssClasses]="'active'"
+          (buttonClickEvent)="updateStatus()"
+        >
+        </app-button>
+      </div>
+      <div class="form-wrap">
+        <div class="user-info">
+          <div class="user-img">
+            <figure>
+                <img [src]="businessDetails?.profilePicture || 'assets/images/user_placeholder.jpg'" alt="Image" />
+            </figure>
+          </div>
+          <div class="status-wrap">
+            <span 
+                class="status active"
+                [class.inactive]="businessDetails.status === userStatus.INACTIVE"
+            >{{ businessDetails.status | formatStatus }}</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-half">
+            <label class="form-label">Business Name</label>
+            <mat-form-field appearance="outline">
+              <input matInput [placeholder]="businessDetails.businessName" disabled />
+            </mat-form-field>
+          </div>
+          <div class="col-half">
+            <label class="form-label">Business Type</label>
+            <mat-form-field appearance="outline">
+              <input matInput [placeholder]="businessType" disabled />
+            </mat-form-field>
+          </div>
+          <div class="col-half">
+            <label class="form-label">Name Of Contact Person</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [placeholder]="businessDetails.nameOfContactPerson | emptyValue"
+                disabled
+              />
+            </mat-form-field>
+          </div>
+          <div class="col-half">
+            <label class="form-label">Email Address</label>
+            <mat-form-field appearance="outline">
+              <input 
+                matInput 
+                [placeholder]="businessDetails.email" 
+                disabled 
+            />
+            </mat-form-field>
+          </div>
+          <div class="col-half">
+            <label class="form-label">Registered On</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [placeholder]="businessDetails.registeredOn | date : dateType.SHORT_DATE"
+                disabled
+              />
+            </mat-form-field>
+          </div>
+            <div class="col-half">
+                <label class="form-label">Business Website</label>
+                <mat-form-field appearance="outline">
+                <input
+                    matInput
+                    [placeholder]="businessDetails.businessWebsite | emptyValue"
+                    disabled
+                />
+                </mat-form-field>
+            </div>
+            <div class="col-half">
+                <label class="form-label">Legal Registration Number</label>
+                <mat-form-field appearance="outline">
+                  <input
+                    matInput
+                    [placeholder]="businessDetails.legalRegistrationNumber | emptyValue"
+                    disabled
+                  />
+                </mat-form-field>
+            </div>
+        </div>
+      </div>
+    </div>
+    } @else {
+    <app-data-loader></app-data-loader>
+    }
+    

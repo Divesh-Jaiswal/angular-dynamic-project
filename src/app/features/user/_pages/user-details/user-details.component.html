@@ -1,0 +1,161 @@
+@if (userDetails) {
+<div class="user-details">
+  <div class="header-wrap">
+    <h1 class="page-title">Customer Details</h1>
+    <app-button
+      [btnLabel]="userDetails.status === userStatus.INACTIVE ? (userStatus.ACTIVE | titlecase) : (userStatus.INACTIVE | titlecase)"
+      [buttonWidth]="'144px'"
+      [buttonHeight]="'48px'"
+      [buttonRadius]="'6px'"
+      [cssClasses]="'active'"
+      (buttonClickEvent)="updateStatus()"
+    >
+    </app-button>
+  </div>
+  <div class="form-wrap">
+    <div class="user-info">
+      <div class="user-img">
+        <figure>
+          <img [src]="userDetails?.profilePicture || 'assets/images/user_placeholder.jpg'" alt="Image" />
+        </figure>
+      </div>
+      <div class="status-wrap">
+        <span 
+            class="status active"
+            [class.inactive]="userDetails.status === userStatus.INACTIVE"
+        >{{ userDetails.status | formatStatus }}</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-half">
+        <label class="form-label">Name</label>
+        <mat-form-field appearance="outline">
+          <input matInput [placeholder]="userDetails.name" disabled />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Email Address</label>
+        <mat-form-field appearance="outline">
+          <input matInput [placeholder]="userDetails.email" disabled />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Account Type</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [placeholder]="userDetails.accountType === 'BASIC_USER' ? 'Basic' : 'Pro'"
+            disabled
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Current Location</label>
+        <mat-form-field appearance="outline">
+          <input 
+            matInput 
+            [placeholder]="userDetails.currentLocation | emptyValue" 
+            disabled 
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Registered On</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [placeholder]="
+              userDetails.registeredOn | date : dateType.SHORT_DATE
+            "
+            disabled
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Gender</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [placeholder]="userDetails.gender | titlecase | emptyValue"
+            disabled
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Date Of Birth</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [placeholder]="userDetails.dob | date : dateType.SHORT_DATE | emptyValue"
+            disabled
+          />
+        </mat-form-field>
+      </div>
+      <div class="col-half">
+        <label class="form-label">Where Do You Live?</label>
+        <mat-form-field appearance="outline">
+          <input 
+            matInput 
+            [placeholder]="userDetails.whereDoYouLive | emptyValue"
+            disabled 
+          />
+        </mat-form-field>
+      </div>
+      @if (userDetails.primaryHuntingArea?.length) {
+        @for (huntingArea of userDetails.primaryHuntingArea; track huntingArea) {
+          <div class="col-half">
+            <label class="form-label">What Is Your {{ huntingArea.type | formatHuntingArea }} Hunting Area?</label>
+            <mat-form-field appearance="outline">
+              <input 
+                matInput 
+                [placeholder]="huntingArea.area.en"
+                disabled 
+                />
+            </mat-form-field>
+          </div>
+        }
+      } @else {
+        <div class="col-half">
+          <label class="form-label">What Is Your Primary Hunting Area?</label>
+          <mat-form-field appearance="outline">
+            <input 
+              matInput 
+              placeholder="-"
+              disabled 
+              />
+          </mat-form-field>
+        </div>
+      }
+      @if (userDetails.huntingIntrests?.length) {
+        <div class="col-full">
+          <label class="form-label">Hunting Interests</label>
+          <div class="interests-list">
+            @for (hunting of userDetails.huntingIntrests; track hunting) {
+            <div class="list-item">
+              <span>{{hunting.interest.en}}</span>
+              <img
+                src="assets/images/icons/white-check.svg"
+                alt="White Check Icon"
+              />
+            </div> 
+          }
+          </div>
+        </div>
+      } @else {
+        <div class="col-half">
+          <label class="form-label">Hunting Interests</label>
+          <mat-form-field appearance="outline">
+            <input 
+              matInput 
+              placeholder="-"
+              disabled 
+              />
+          </mat-form-field>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+} @else {
+<app-data-loader></app-data-loader>
+}

@@ -1,0 +1,19 @@
+  <div class="tab-section tabbing_chat charitables">
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      <a
+        mat-tab-link
+        *ngFor="let link of ptabs"
+        [routerLink]="link.path"
+        routerLinkActive
+        #rla="routerLinkActive"
+        [active]="rla.isActive"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        {{ link.label }}
+      </a>
+    </nav>
+  <app-select-language [currentlanguage]="currentLanguage"></app-select-language>
+    <mat-tab-nav-panel #tabPanel>
+      <router-outlet></router-outlet>
+  </mat-tab-nav-panel>
+  </div>

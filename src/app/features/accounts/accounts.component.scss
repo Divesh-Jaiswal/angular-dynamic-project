@@ -1,0 +1,166 @@
+@import "../../../scss/mix";
+@import "../../../scss/var";
+@import "../../../scss/material-styling";
+
+.accounts-wrapper {
+  padding: 0px;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: $white;
+
+  .left-side {
+    flex: 0 0 50%;
+    min-height: 100vh;
+    @include fpos(center, center);
+    background: $white;
+  }
+
+  .right-side {
+    flex: 0 0 50%;
+    background: $primary;
+    min-height: 100vh;
+    @include fpos(center, center);
+    position: relative;
+
+    .onboarding-logo {
+      height: 260px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+.on-boarding-page {
+  width: 492px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+  @include radius(1.5em);
+  background-color: $white;
+}
+
+.page-login {
+  .form-field {
+    padding-top: 10px;
+  }
+
+  h1 {
+    margin: 0 0 15px;
+    font-family: "Mulish", sans-serif;
+    font-weight: 600;
+    color: $secondaryText;
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: $secondaryText;
+    line-height: 1.4;
+  }
+}
+
+.forget-wrapper {
+  position: relative;
+
+  .passwordFormField {
+    .mat-icon {
+      img {
+        width: 100%;
+      }
+    }
+
+    .mat-form-field-suffix {
+      top: 8px !important;
+    }
+
+    .actions {
+      position: absolute;
+      right: 0;
+      bottom: 75px;
+    }
+  }
+}
+
+.forgot-password-link {
+  margin-top: 5px;
+  text-align: left;
+
+  .simple_btn {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 17.57px;
+    color: $black;
+  }
+}
+
+.actions {
+  @include fpos(center, flex-end);
+
+  .forget-btn {
+    font-weight: 600;
+    font-size: 13px;
+    color: $regentGray;
+
+    &:focus,
+    &:hover {
+      color: $textColor;
+    }
+  }
+}
+
+.link {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 1.5px;
+    background: #C7C963;
+    transition: all 0.3s ease-in;
+  }
+
+  &:hover {
+    color: #C7C963;
+
+    &::before {
+      width: 100%;
+    }
+  }
+}
+
+.successfully-image-wrap {
+
+  figure {
+    width: 85px;
+    margin: 0px auto 25px;
+    display: flex;
+    justify-content: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+}
+
+::ng-deep {
+  .page-login {
+    .btn-primary {
+      height: 48px;
+      background: #C7C963;
+      border: solid 1px #C7C963;
+      color: #fff;
+    }
+  }
+}

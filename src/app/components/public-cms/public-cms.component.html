@@ -1,0 +1,50 @@
+<div class="cms_wrapper " [class.dark-mode]="isDark">
+
+    @if(apiHit){
+    <app-data-loader />
+    }
+    @else {
+    @if(isFaq){
+    <div class="faq_wrapper">
+        @if(faqList.length === 0){
+        <div class="no_data_found">
+            <p>No record found!</p>
+        </div>
+        }
+        @else{
+            @for (faq of faqList; track faqList) {
+                <div class="ques_ans_section">
+                    <mat-accordion class="accordion">
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title class="question_text" [innerHTML]="isArabic? faq[cmsConst.QUESTION_AR]:faq[cmsConst.QUESTION_EN]">
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div>
+                                <p class="cms_info" [innerHTML]="isArabic? faq[cmsConst.ANSWER_AR]:faq[cmsConst.ANSWER_EN]">
+                                </p>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            }
+        }
+    </div>
+    }
+    @else{
+    <div class="cms_inner">
+        @if(contentData && contentData[stringConst.DESCRIPTION]){
+        <div class="ql-container ql-snow" style="border-width: 0">
+            <div class="ql-editor" [innerHtml]="contentData[stringConst.DESCRIPTION]| safe : 'html'"></div>
+        </div>
+        }
+        @else {
+        <div class="no_data_found">
+            <p>No record found!</p>
+        </div>
+        }
+    </div>
+    }
+    }
+
+</div>

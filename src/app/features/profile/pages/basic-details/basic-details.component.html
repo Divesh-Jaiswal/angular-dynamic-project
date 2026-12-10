@@ -1,0 +1,68 @@
+<div class="page-profile-detail">
+  <div class="heading-sec">
+    <h2>Profile Detail</h2>
+    <button
+      type="submit"
+      class="btn btn-outline btn-primary-outline btn-sm w-auto"
+      mat-stroked-button
+      (click)="updateAdminDetails()"
+    >
+      Edit
+    </button>
+  </div>
+
+  <div class="flex-row">
+    <label class="form-label">Profile Image</label>
+    <div class="col-left">
+      <div class="profile_image_wrapper border-img">
+        <app-lazy-image
+          class="profile-img"
+          [img]="
+            storage.profileDetail?.profilePicture
+              ? storage.profileDetail.profilePicture
+              : 'assets/images/svg/profile-placeholder.svg'
+          "
+        >
+        </app-lazy-image>
+      </div>
+    </div>
+  </div>
+  <div class="col-right">
+    <div class="form-in">
+      <label class="form-label">Super Admin Name*</label>
+      <mat-form-field appearance="outline">
+        <input
+          matInput
+          placeholder="Super Admin Name "
+          required
+          [value]="storage.profileDetail?.name | titlecase | emptyValue"
+          disabled
+        />
+      </mat-form-field>
+    </div>
+    <div class="form-in">
+      <label class="form-label">Email*</label>
+      <mat-form-field appearance="outline">
+        <input
+          matInput
+          placeholder="Email "
+          required
+          [value]="storage.profileDetail?.email | emptyValue"
+          disabled
+        />
+      </mat-form-field>
+    </div>
+    <!-- <div class="form-in">
+      <label class="form-label">Current Password*</label>
+      <mat-form-field appearance="outline">
+        <input
+          matInput
+          placeholder="Current Password "
+          [type]="hide3"
+          [value]="'**********'"
+          disabled
+        />
+      </mat-form-field>
+    </div> -->
+  </div>
+</div>

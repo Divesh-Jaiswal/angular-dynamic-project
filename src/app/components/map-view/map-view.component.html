@@ -1,0 +1,13 @@
+<google-map 
+    height="340px"
+    width="100%"
+    [center]="center"
+    [zoom]="zoom"
+>
+    <map-marker 
+        #marker="mapMarker"
+        [position]="center"
+        (mapClick)="openInfoWindow(marker, infoWindow)"
+    ></map-marker>
+    <map-info-window #infoWindow="mapInfoWindow">{{ markerInfo?.title }}</map-info-window>
+</google-map>

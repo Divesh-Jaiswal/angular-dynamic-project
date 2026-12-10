@@ -1,0 +1,44 @@
+<div class="page-editor">
+    <form [formGroup]="cmsForm" (ngSubmit)="updateContent()">
+        @if(isApiCallInProgress){
+            <app-data-loader/>
+        }
+        @else {
+            <quill-editor
+              [ngClass]="{ 'disabled-input': !showBtn }"
+              [formControlName]="stringConst.DESCRIPTION"
+              [readOnly]="!showBtn"
+              class="content-editor"
+              #editor
+            >
+            </quill-editor>
+            <div
+              id="ql-editor1"
+              hidden
+              [innerHTML]="f[stringConst.DESCRIPTION].value | safe : 'html'"
+            ></div>
+            @if(!f[stringConst.DESCRIPTION].valid){
+                <mat-error  class="mat-error">
+                  {{ f[stringConst.DESCRIPTION] | errorMessage : "Description" }}
+                </mat-error>
+            }
+
+        }
+        @if(showBtn){
+            <div class="btn-wrap d-flex">
+              <button type="button" class="cancel-btn"  mat-flat-button color="primary" 
+                mat-dialog-close
+                (click)="onCancel()"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="submit-btn" mat-flat-button color="primary" 
+                [ngClass]="{ disabled: !cmsForm?.dirty }"
+              >
+                Submit
+              </button>
+            </div>
+        }
+    </form>
+  </div>
+  

@@ -1,0 +1,304 @@
+@import "../../../scss/mix";
+
+.page-sidebar {
+    width: 100%;
+    height: 100%;
+    transition: 0.3s;
+    z-index: 999;
+    border-right: solid 1px #f2f2f2;
+    user-select: none;
+    max-height: calc(100vh - 64px);
+
+    @media screen and (max-width: 992px) {
+        left: 0px;
+    }
+
+    .brand-wrap {
+        padding: 0 25px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+.sidebar-list {
+    width: 100%;
+    padding: 15px 10px;
+    max-height: calc(100vh - 65px);
+    z-index: 1;
+    @include custom-scroller("y");
+    transition: 0.3s ease width;
+
+    &::-webkit-scrollbar-thumb {
+        background: $scroller !important;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $white !important;
+    }
+
+    @media screen and (max-width: 992px) {
+        min-height: calc(100vh - 227px);
+    }
+
+    .mat-mdc-list-item {
+        position: relative;
+        padding: 0 4px;
+        cursor: pointer;
+        outline: none;
+        transition: 0.3s ease all;
+        white-space: nowrap;
+        @include radius(5px);
+        color: $white;
+        font-size: 13.5px;
+
+        .mat-icon {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            margin-right: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease-in;
+
+            &.dashboard-ic {
+                background: url("../../../assets/images/icons/dashboard-ic.svg") no-repeat center center;
+            }
+
+            &.users-ic {
+                background: url("../../../assets/images/icons/users-ic.svg") no-repeat center center;
+            }
+
+            &.notification-ic {
+                background: url("../../../assets/images/icons/notification-ic.svg") no-repeat center center;
+            }
+
+            &.cms-ic {
+                background: url("../../../assets/images/icons/cms-ic.svg") no-repeat center center;
+            }
+
+            &.hotel-ic {
+                background: url("../../../assets/images/icons/Hotel-Inactive.svg") no-repeat center center;
+            }
+
+            &.event-ic {
+                background: url("../../../assets/images/icons/Event-Inactive.svg") no-repeat center center;
+            }
+
+            &.menu-ic {
+                background: url("../../../assets/images/icons/Menu-Inactive.svg") no-repeat center center;
+            }
+
+            &.help-support-ic {
+                background: url("../../../assets/images/icons/Help-Inactive.svg") no-repeat center center;
+            }
+        }
+
+        @media screen and (max-width: 1600px) {
+            height: 44px;
+        }
+
+        &:hover {
+            background-color: $primaryLightGray;
+            color: #C7C963;
+
+            .mdc-list-item__primary-text {
+                color: #C7C963 !important;
+                font-size: 14px !important;
+                font-family: "Mulish", sans-serif;
+                display: flex;
+                align-items: center;
+            }
+
+            .mat-icon {
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                margin-right: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.3s ease-in;
+
+                &.dashboard-ic {
+                    background: url("../../../assets/images/icons/dashboard-ic-active.svg") no-repeat center center;
+                }
+
+                &.users-ic {
+                    background: url("../../../assets/images/icons/users-ic-active.svg") no-repeat center center;
+                }
+
+                &.notification-ic {
+                    background: url("../../../assets/images/icons/notification-ic-active.svg") no-repeat center center;
+                }
+
+                &.cms-ic {
+                    background: url("../../../assets/images/icons/cms-ic-active.svg") no-repeat center center;
+                }
+
+                &.hotel-ic {
+                    background: url("../../../assets/images/icons/Hotel-active.svg") no-repeat center center;
+                }
+
+                &.event-ic {
+                    background: url("../../../assets/images/icons/Event-Active.svg") no-repeat center center;
+                }
+
+                &.menu-ic {
+                    background: url("../../../assets/images/icons/Menu-active.svg") no-repeat center center;
+                }
+
+                &.help-support-ic {
+                    background: url("../../../assets/images/icons/Help-Active.svg") no-repeat center center;
+                }
+            }
+        }
+
+        &.active {
+            background-color: #C7C9634D;
+            color: #C7C963;
+
+            .mdc-list-item__primary-text {
+                color: #C7C963 !important;
+                font-size: 14px !important;
+                font-family: "Mulish", sans-serif;
+                display: flex;
+                align-items: center;
+            }
+
+            .mat-icon {
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                margin-right: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.3s ease-in;
+
+                &.dashboard-ic {
+                    background: url("../../../assets/images/icons/dashboard-ic-active.svg") no-repeat center center;
+                }
+
+                &.users-ic {
+                    background: url("../../../assets/images/icons/users-ic-active.svg") no-repeat center center;
+                }
+
+                &.notification-ic {
+                    background: url("../../../assets/images/icons/notification-ic-active.svg") no-repeat center center;
+                }
+
+                &.cms-ic {
+                    background: url("../../../assets/images/icons/cms-ic-active.svg") no-repeat center center;
+                }
+
+                &.hotel-ic {
+                    background: url("../../../assets/images/icons/Hotel-active.svg") no-repeat center center;
+                }
+
+                &.event-ic {
+                    background: url("../../../assets/images/icons/Event-Active.svg") no-repeat center center;
+                }
+
+                &.menu-ic {
+                    background: url("../../../assets/images/icons/Menu-active.svg") no-repeat center center;
+                }
+
+                &.help-support-ic {
+                    background: url("../../../assets/images/icons/Help-Active.svg") no-repeat center center;
+                }
+            }
+        }
+
+        .mat-icon {
+            @include flex(center, center);
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            vertical-align: middle;
+            text-align: center;
+            @include radius(50%);
+            margin-right: 5px;
+            line-height: 28px;
+            font-size: 20px;
+
+            @media screen and (max-width: 1600px) {
+                @include flex(center, center);
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                vertical-align: middle;
+                text-align: center;
+                @include radius(50%);
+                margin-right: 5px;
+                line-height: 38px;
+                font-size: 20px;
+            }
+        }
+
+        span {
+            font-size: 13.5px;
+            transition: 0.3s ease all;
+
+            @media screen and (max-width: 1600px) {
+                font-size: 13px;
+            }
+        }
+    }
+}
+
+:host ::ng-deep {
+    .mdc-list-item:focus::before {
+        background-color: $white;
+    }
+
+    .mdc-list-item__content {
+        padding: 0px 12px 0px 5px !important;
+
+        .mdc-list-item__primary-text {
+            color: $black;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: normal;
+            font-family: "Mulish", sans-serif;
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .mdc-list-item {
+
+        &:hover {
+            .mdc-list-item__primary-text {
+                color: $primaryLight;
+            }
+        }
+
+        &.active {
+            .mdc-list-item__primary-text {
+                color: $primaryLight;
+            }
+        }
+    }
+
+    .mat-tooltip {
+        display: none;
+    }
+
+    .mat-mdc-list-item {
+        &.active {
+            .mdc-list-item__content {
+                font-weight: 600;
+            }
+        }
+
+        &:not(:nth-last-of-type(1)) {
+            margin-bottom: 4px;
+        }
+    }
+
+    .mat-expansion-indicator {
+        color: $white;
+    }
+}

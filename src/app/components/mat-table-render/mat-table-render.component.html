@@ -1,0 +1,405 @@
+<div class="page-table" [ngClass]="cls">
+  <div class="detail-filter">
+    <div class="search-filter-wrap">
+      @if (removeId != 1) {
+      <div class="listing-filter">
+        <div class="header-wrap">
+          <div class="left-side-filters">
+            @if (isUserManagementList) {
+              <app-button
+                cssClasses="{{'table-btn' + (selectedTableType === userTypes.CUSTOMERS ? ' selected': '')}}"
+                [btnType]="customButtonConst.btnSumit"
+                [btnLabel]="userTypes.CUSTOMERS"
+                (buttonClickEvent)="onUserListChangeEvent(userTypes.CUSTOMERS)"
+              ></app-button>
+              <app-button
+                [btnType]="customButtonConst.btnSumit"
+                [btnLabel]="userTypes.COMPANIES"
+                cssClasses="{{'table-btn' + (selectedTableType === userTypes.COMPANIES ? ' selected': '')}}"
+                (buttonClickEvent)="onUserListChangeEvent(userTypes.COMPANIES)"
+              ></app-button>
+            }
+          </div>
+          <div class="right-side-filters">
+            <div class="outer-wrap">
+              <div class="search-filter-wrap">
+                @if (hideSearch) {
+                <app-search-render
+                  [placeholder]="placeholder"
+                  (renderSearch)="searchTable($event)"
+                  class="search-render-wrap"
+                >
+                </app-search-render>
+                } @if (exportButton) {
+                <button
+                  class="btn1 btn"
+                  title="Export"
+                  (click)="exportList()"
+                  download
+                >
+                  <div class="filter-button-bg">
+                    <mat-icon>save_alt</mat-icon>
+                  </div>
+                </button>
+                } @if (noAddButton) {
+                <button
+                  class="btn btn-primary addBtn"
+                  (click)="addListing(0)"
+                  mat-stroked-button
+                  title="Add"
+                >
+                  <div class="filter-button-bg">
+                    {{ addButtonText ? "Add " + addButtonText : "+ Add" }}
+                  </div>
+                </button>
+                } @if (hideFilter) {
+                <button
+                  [ngClass]="{ filter_applied: filterRedDot }"
+                  title="Filter"
+                  (click)="tableFilter(!isOpen)"
+                  class="filter-btn"
+                >
+                  <!-- <mat-icon>filter_list</mat-icon>Filter -->
+                  <img src="assets/images/filter/filter.svg" alt="filter" />
+                </button>
+                <app-filter
+                  [@openClose]="isOpen ? 'open' : 'closed'"
+                  (apply)="applyFilter($event)"
+                  [isFilterFormFilled]="getFilterValues"
+                  class="filter-area-section"
+                >
+                  <ng-content select="[role=filter]"></ng-content>
+                </app-filter>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  <div class="table-container cst-scroll">
+    <!-- class="mat-elevation-z1" -->
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      matSort
+      matSortStart="desc"
+      matSortDisableClear
+    >
+      <!-- Position Column -->
+      <ng-container *ngFor="let row of heading" [matColumnDef]="row.heading">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [disabled]="!row.sort"
+          class="table-header"
+          [ngClass]="{
+            noshort: !row.sort,
+            'table-action': row.type == 'action',
+            'table-center': row.align == 'center',
+            'table-content': row.content == true,
+            'table-faq': row.faqContent == true
+          }"
+        >
+          {{ row.heading }}
+          @if (row.sort) {
+            <button
+              type="button"
+              class="sort-btn-wrap"
+              (click)="sortingData(row.key)"
+            >
+              <mat-icon
+                class="mat-18 sorting-icon arrow-up"
+                [ngClass]="{ 'active-arrow': row.sortBy }"
+                >keyboard_arrow_up</mat-icon
+              >
+              <mat-icon
+                class="mat-18 sorting-icon arrow-down"
+                [ngClass]="{ 'active-arrow': row.sortBy === 0 }"
+                >keyboard_arrow_down</mat-icon
+              >
+            </button>
+            }
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let element; let i = index"
+          [ngClass]="{
+            'table-action': row.type == 'action',
+            'table-center': row.align == 'center',
+            'table-content': row.content == true,
+            'table-faq': row.faqContent == true
+          }"
+        >
+          @switch (row.type) { @case ('img') {
+          <div class="table-image">
+            <app-lazy-image [img]="element[row.key]"> </app-lazy-image>
+          </div>
+          } }
+          <ng-container [ngSwitch]="row.type">
+            <ng-container *ngSwitchCase="'img'">
+              <div class="table-image">
+                <app-lazy-image [img]="element[row.key]"> </app-lazy-image>
+              </div>
+            </ng-container>
+            <ng-container *ngSwitchCase="'link'">
+              <ng-container *ngIf="row.faqContent == true; else notForFaq">
+                <a
+                  class="table-link"
+                  matTooltip="{{ element[row.key] ? element[row.key] : '' }}"
+                  (click)="detailInPopup.emit(element)"
+                >
+                  {{ element[row.key] | emptyValue }}
+                </a>
+              </ng-container>
+
+              <ng-template #notForFaq>
+                <a
+                  class="table-link"
+                  matTooltip="{{ element[row.key] ? element[row.key] : '' }}"
+                  (click)="
+                    onNaviagateDetailsPage(
+                      row.link,
+                      element?.userId ? element?.userId : element?._id
+                    )
+                  "
+                >
+                  {{
+                    (element[row.key]?.length < 25
+                      ? element[row.key]
+                      : element[row.key].slice(0, 25) + "..."
+                    ) | emptyValue
+                  }}
+                </a>
+              </ng-template>
+            </ng-container>
+            <ng-container *ngSwitchCase="'dialog'">
+              <a
+                class="table-link"
+                matTooltip="{{ element[row.key] ? element[row.key] : '' }}"
+                (click)="detailInPopup.emit(element)"
+              >
+                {{ element[row.key] | emptyValue }}
+              </a>
+            </ng-container>
+            <ng-container *ngSwitchCase="'formatAmount'">
+              <span
+                >{{
+                  element[row.key] ? "$" + element[row.key] : ("-" | number)
+                }}
+              </span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'viewMore'">
+              <span>
+                {{
+                  (element[row.key]?.length < 25
+                    ? element[row.key]
+                    : element[row.key]?.slice(0, 25) + "..."
+                  ) | emptyValue
+                }}
+                <ng-container *ngIf="element[row.key]?.length >= 25">
+                  <span
+                    class="viewMore"
+                    (click)="handleViewMoreClick(element[row.key], heading)"
+                    >View More</span
+                  >
+                </ng-container>
+              </span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'mobileNumber'">
+              <span>
+                @if (element[row.key1] && element[row.key]) {
+                {{ "+" + element[row.key1] + " " + element[row.key] }}
+                }@else if (element[row.key]) {
+                {{ element[row.key] }}
+                }@else {
+                {{ " - " }}
+                }
+              </span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'id'">
+              <span *ngIf="element[row.key]; else key1">
+                {{ element[row.key] | emptyValue }}
+              </span>
+              <ng-template #key1>
+                <span> {{ element[row.key1] | emptyValue }} </span>
+              </ng-template>
+            </ng-container>
+            <ng-container *ngSwitchCase="'formatUserType'">
+              <span>{{ element[row.key] == 'BASIC_USER' ? 'Basic' : "Pro" }}</span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'formatDateTime'">
+              <span>{{
+                element[row.key] | date : dateType.MEDIUM_DATE | emptyValue
+              }}</span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'formatShortDateTime'">
+              <span>{{
+                element[row.key] | date : dateType.SHORT_DATE | emptyValue
+              }}</span>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'formatDateWithTime'">
+              <span>{{
+                element[row.key]
+                  | date : dateType.DATE_TIME_WITH_COMMA_SEP
+                  | emptyValue
+              }}</span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'queryType'">
+              <span> {{ element[row.key] | formatStatus : listType }} </span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'formatStatus'">
+              <span
+                class="status"
+                [ngClass]="
+                  element[row.key] === API_EVENT.inactive
+                    ? 'inactive-status'
+                    : 'active-status'
+                "
+              >
+                {{ element[row.key] | formatStatus : listType }}
+              </span>
+            </ng-container>
+            <ng-container *ngSwitchCase="'route'">
+              <div class="action-icon-cover">
+                <button
+                  mat-icon-button
+                  [matMenuTriggerFor]="menu"
+                  aria-label="Example icon-button with a menu"
+                >
+                  <mat-icon>more_horiz</mat-icon>
+                </button>
+                <mat-menu
+                  #menu="matMenu"
+                  xPosition="before"
+                  class="custom-menu text-center"
+                >
+                  <ng-container *ngFor="let sta of row.action">
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 1"
+                      (click)="detailInPopup.emit(element)"
+                    >
+                      <span>View</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 2"
+                      (click)="
+                        edit_route.emit({ element: element, action: 'view' })
+                      "
+                    >
+                      <span>View</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 3"
+                      (click)="
+                        edit_route.emit({ element: element, action: 'edit' })
+                      "
+                    >
+                      <span>Edit</span>
+                    </button>
+                    <!-- <ng-container *ngIf="element?.status !== API_EVENT.pending">
+                    <button mat-menu-item *ngIf="sta == 4" (click)="changeStatus(sta, element, i, listType)">
+                      <span>{{element.status === 'ACTIVE' ? 'Inactive'
+                        :'Active'}}</span>
+                    </button>
+                  </ng-container> -->
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 4"
+                      (click)="changeStatus(sta, element, i, listType)"
+                    >
+                      <span>{{
+                        element.status === API_EVENT.inactive ? "Activate" : "Inactivate"
+                      }}</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 5"
+                      (click)="changeStatus(sta, element, i, listType)"
+                    >
+                      <span>Delete</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      *ngIf="sta == 7"
+                      (click)="changeStatus(sta, element, i, listType)"
+                    >
+                      <span>Resend</span>
+                    </button>
+                  </ng-container>
+                </mat-menu>
+              </div>
+            </ng-container>
+
+            <ng-container *ngSwitchDefault>
+              <ng-container *ngIf="row.type == 'date'; else time">
+                {{
+                  element[row.key]
+                    ? (element[row.key] | date : dateType.MEDIUM_DATE)
+                    : "-"
+                }}
+              </ng-container>
+              <ng-template #time>
+                <ng-container *ngIf="row.type == 'time'; else dateTime">
+                  {{
+                    element[row.key]
+                      ? (element[row.key] | date : dateType.SHORT_TIME)
+                      : "-"
+                  }}
+                </ng-container>
+                <ng-template #dateTime>
+                  <ng-container *ngIf="row.type == 'dateTime'; else normalKeys">
+                    {{
+                      element[row.key]
+                        ? (element[row.key] | date : dateType.DATE_WITH_TIME)
+                        : "-"
+                    }}
+                  </ng-container>
+                  <ng-template #normalKeys>
+                    {{
+                      element[row.key]
+                        ? element[row.key]
+                        : element[row.key] === 0
+                        ? 0
+                        : "-"
+                    }}
+                  </ng-template>
+                </ng-template>
+              </ng-template>
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="matHeaderRow"></tr>
+      <tr mat-row *matRowDef="let row; columns: matHeaderRow"></tr>
+    </table>
+    @if (showLoader) {
+    <div class="loading-cover">
+      <app-data-loader></app-data-loader>
+    </div>
+    } @if (notData) {
+    <div class="no-data-cover">
+      <app-result-not-found [msg]="notFound"></app-result-not-found>
+    </div>
+    }
+  </div>
+</div>
+<div class="pagination-sec">
+  @if (length) {
+  <mat-paginator
+    #paginator
+    class="table-pagination"
+    [length]="length"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 20, 50, 100]"
+    (page)="onPageHandler($event)"
+  ></mat-paginator>
+  }
+</div>

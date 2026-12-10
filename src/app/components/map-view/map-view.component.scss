@@ -1,0 +1,21 @@
+:host ::ng-deep {
+    .gm-style-iw {
+        // max-height: 172px !important;
+        // width: 100% !important;
+        // // min-width: 169px !important;
+        // // max-width: 648px !important;
+        // text-align: center !important;
+        // font-size: 18px;
+        // font-weight: 600;
+        padding: 10px !important;
+
+        .gm-style-iw-d {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            overflow-x: hidden !important;
+            overflow-y: hidden !important;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<!-- <div class="radio-group-wrap">
+    <mat-radio-group 
+        class="example-radio-group" 
+        [formControl]="languageForm" 
+        (change)="languageChange()"
+    >
+    @for (language of languageOptions; track languageOptions) {
+        <mat-radio-button 
+            class="example-radio-button" 
+            [value]="language.value"
+        >{{language.name}}</mat-radio-button>
+    }
+    </mat-radio-group>
+</div> -->
+
+
+<div class="radio-group-wrap">
+    @for (language of languageOptions; track languageOptions) {
+        <app-button
+            [btnLabel]="language.name"
+            [buttonHeight]="'32px'"
+            [buttonWidth]="'128px'"
+            [cssClasses]="currentlanguage === language.value ? 'active': ''"
+            (buttonClickEvent)="languageChange(language.value)"
+        ></app-button>
+    }
+</div>

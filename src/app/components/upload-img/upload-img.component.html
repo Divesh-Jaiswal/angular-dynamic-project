@@ -1,0 +1,18 @@
+<ng-container *ngIf="!isVideoAllowed">
+    <ng-container *ngIf="componentImageStyle == 'profile'">
+      <app-button
+        [btnLabel]="buttonText"
+        [cssClasses]="'profile-pic-upload'"
+        [isDisabled]="disabled"
+        (buttonClickEvent)="itemImage.click()"
+      >
+      </app-button>
+      <input
+        #itemImage
+        type="file"
+        (change)="fileChangeEvent($event)"
+        style="display: none"
+        [accept]="accept"
+      />
+    </ng-container>
+</ng-container>

@@ -1,0 +1,63 @@
+@import "../../../../../scss/mix";
+@import "../../../../../scss/var";
+@import "../../../../../scss/grid";
+.row{
+  margin:0 -15px;
+  display: flex;
+  flex-wrap: wrap;
+  .col-md-12{
+      width:100%;
+      flex:0 100%;
+      padding:0 15px;
+  }
+  .col-md-6{
+      width:50%;
+      flex:0 50%;
+      padding:0 15px;
+      margin-bottom:5px;
+  }
+  .mat-mdc-form-field{
+      width:100%;
+  }
+  .form-label{
+      display: flex;
+      align-items: center;
+      font-size:14px;
+      margin-bottom:5px;
+  }
+}
+.btn-wrap{
+  display: flex;
+  align-items: center;
+  button{
+      width:90px;
+      height:44px;
+  }
+}
+:host ::ng-deep{
+  .add-notification {
+    textarea{
+      &.mat-mdc-input-element{
+        height:100px!important;
+        resize:none;
+      }
+    }
+    .mdc-text-field--outlined .mat-mdc-form-field-infix, .mdc-text-field--no-label .mat-mdc-form-field-infix {
+      padding-top: 9px !important;
+      padding-bottom: 10px !important;
+      min-height: 44px;
+    }
+    .mat-mdc-form-field-error {
+      top: 0px;
+      font-size: 13px;
+    }
+  }
+}
+mat-hint{
+  font-size: 12px;
+  font-weight: 500;
+  color: #5c5b5b;
+  position: relative;
+  right: -15px;
+
+}

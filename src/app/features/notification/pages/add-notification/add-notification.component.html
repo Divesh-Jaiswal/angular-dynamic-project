@@ -1,0 +1,146 @@
+<!-- <div class="add-notification">
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" >
+        <mat-select placeholder="Select Type">
+          <mat-option>Lorem Ipsum</mat-option>
+          <mat-option>Lorem Ipsum</mat-option>
+          <mat-option>Lorem Ipsum</mat-option>
+          <mat-option>Lorem Ipsum</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline">
+        <input matInput type="text" placeholder="Title"/>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline">
+        <textarea matInput type="text" placeholder="Description"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="btn-wrap">
+    <button type="button" class="cancel-btn"  mat-flat-button color="primary"  color="primary">
+      Cancel
+    </button>
+    <button type="button" class="submit-btn" mat-flat-button color="primary"  type="button">
+      Send
+    </button>
+  </div>
+</div> -->
+
+@if (dataLoading) {
+  <div class="data-loader">
+      <app-data-loader></app-data-loader>
+  </div>
+} @else {
+  <div class="add-notification">
+      <form [formGroup]="notificationForm">
+          <div class="row">
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" >
+                <mat-select placeholder="Select Type" formControlName="platform">
+                  <mat-option value="all">All</mat-option>
+                  <mat-option value="android">Android</mat-option>
+                  <mat-option value="ios">iOS</mat-option>
+                </mat-select>
+                <mat-error>{{notificationForm | errorMessage: 'platform' : 'Type'}}</mat-error> 
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+              <div class="col-md-6">
+                  <mat-form-field appearance="outline">
+                      <input 
+                          matInput 
+                          appNoLeadingSpace
+                          type="text" 
+                          placeholder="Title(In English)*"
+                          formControlName="titleEn"
+                          [maxLength]="50"
+                      />
+                      <mat-error>{{notificationForm | errorMessage: 'titleEn' : 'title in english'}}</mat-error> 
+                  </mat-form-field>
+              </div>
+          </div>
+          <div class="row">
+              <div class="col-md-6">
+                  <mat-form-field appearance="outline">
+                      <input 
+                          matInput 
+                          appNoLeadingSpace
+                          type="text" 
+                          placeholder="Title(In Arabic)*"
+                          formControlName="titleAr"
+                          [maxLength]="50"
+                      />
+                      <mat-error>{{notificationForm | errorMessage: 'titleAr' : 'title in arabic'}}</mat-error> 
+                  </mat-form-field>
+              </div>
+          </div>
+          <div class="row">
+              <div class="col-md-6">
+                  <mat-form-field appearance="outline">
+                      <textarea 
+                          matInput 
+                          appNoLeadingSpace
+                          type="text" 
+                          [maxLength]="1000"
+                          placeholder="Description(In English)*"
+                          formControlName="descriptionEn"
+                      ></textarea>
+                      <mat-hint align="end">
+                          ({{frmCtrl['descriptionEn'].value.length}}/1000)
+                      </mat-hint>
+                      <mat-error>{{notificationForm | errorMessage: 'descriptionEn' : 'description in english'}}</mat-error> 
+                  </mat-form-field>
+              </div>
+          </div>
+          <div class="row">
+              <div class="col-md-6">
+                  <mat-form-field appearance="outline">
+                      <textarea 
+                          matInput 
+                          appNoLeadingSpace
+                          type="text" 
+                          [maxLength]="1000"
+                          placeholder="Description(In Arabic)*"
+                          formControlName="descriptionAr"
+                      ></textarea>
+                      <mat-hint align="end">
+                          ({{frmCtrl['descriptionAr'].value.length}}/1000)
+                      </mat-hint>
+                      <mat-error>{{notificationForm | errorMessage: 'descriptionAr' : 'description in arabic'}}</mat-error> 
+                  </mat-form-field>
+              </div>
+          </div>
+          <div class="row">
+              <div class="col-md-6">
+                  <div class="btn-cover">
+                      <app-button
+                          [btnLabel]="'Cancel'"
+                          [buttonWidth]="'170px'"
+                          (buttonClickEvent)="backNavigation()"
+                      ></app-button>
+                      <app-button
+                          [btnLabel]="customButtonConst.SEND"
+                          [isDisabled]="notificationForm.invalid || actionInProgress"
+                          [isActionInProgress]="actionInProgress"
+                          [cssClasses]="customButtonConst.active"
+                          [buttonWidth]="'170px'"
+                          (buttonClickEvent)="onSubmit()"
+                      ></app-button>
+                  </div>
+              </div>
+          </div>
+      </form>
+  </div>
+}
+
+

@@ -1,0 +1,55 @@
+@import "../../../../../scss/mix";
+@import "../../../../../scss/material-styling";
+
+.date-label {
+    @include fpos(center, center);
+    gap: 10px;
+
+}
+.date-field {
+    width: 280px !important;
+}
+
+::ng-deep {
+    .mat-accordion .mat-expansion-panel {
+        box-shadow: none !important;
+    }
+
+    .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:hover:not([aria-disabled=true]) {
+        background-color: white !important;
+    }
+
+    .mat-expansion-panel-header {
+        padding: 0 5px !important;
+    }
+
+    .mat-expansion-panel-body {
+        // padding: 0 24px 0 !important;
+    }
+
+    .mat-checkbox-layout .mat-checkbox-label {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+        background-color: #356dee !important;
+
+    }
+
+    .mat-checkbox-inner-container {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+    }
+
+    .mat-checkbox-layout {
+        display: contents !important;
+    }
+
+    .mat-checkbox-label-before .mat-checkbox-inner-container {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}

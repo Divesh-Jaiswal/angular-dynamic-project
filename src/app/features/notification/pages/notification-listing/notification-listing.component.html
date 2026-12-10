@@ -1,0 +1,27 @@
+<app-filter
+  [mainSearchPlaceholder]="placeHolderConst.SEARCH_THROUGH_TITLE"
+  [formToLable]="placeHolderConst.SENT_ON"
+  [isFromToDateFiletrAvl]="true"
+  [dropdownsArray]="dropdownsArray"
+  [applyActionInProgress]="applyInProgress"
+  [resetActionInProgress]="resetInProgress"
+  (buttonClickEvent)="onFilterAction($event)"
+></app-filter>
+<mat-table-render
+  class="mat_table"
+  [notFound]="placeHolderConst.NO_RECORD_FOUND"
+  cls="removeSearch removeFilter"
+  [heading]="heading"
+  [isAddButton]="true"
+  [isSNoAvl]="true"
+  [isLanguage]="true"
+  [selectedLanguage]="selectedLanguage"
+  [addButtonText]="customButtonConst.ADD_NOTIFICATION"
+  [addButtonABSRoute]="'ADD_NOTIFICATION'"
+  [tableData]="notificationList"
+  [resetPaginator]="resetPaginator"
+  [listType]="'Notification'"
+  (page)="pagination($event)"
+  (sort)="sortListData($event)"
+  (languageEvent)="onLanguageChange($event)"
+></mat-table-render>

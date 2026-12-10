@@ -1,0 +1,25 @@
+
+@switch (componentType) {
+    @case (buttonTypeConst.ONLY_BUTTON) {
+        <button 
+        mat-flat-button
+        [type]="btnType" 
+        [class]="'default '+cssClasses"
+        [class.spinner]="isActionInProgress && isLoaderAvl"
+        [class.btndisabled]="isDisabled || isActionInProgress"
+        [style.width]="buttonWidth"
+        [style.height]="buttonHeight"
+        [style.border-radius]="buttonRadius"
+        [disabled]="isDisabled || isActionInProgress"
+        (click)="onClick()"
+    >{{ btnLabel }}</button>
+    }
+    @case (buttonTypeConst.ONLY_ICON) {
+        <a 
+            (click)="onClick()"
+            [class.spinner]="isActionInProgress && isLoaderAvl"
+        >
+            <img [src]="iconURL" [alt]="iconALT"/>
+        </a>
+    }
+}

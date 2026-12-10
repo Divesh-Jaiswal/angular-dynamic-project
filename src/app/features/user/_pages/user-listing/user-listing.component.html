@@ -1,0 +1,236 @@
+@if(_userService.userTableType === userTypes.CUSTOMERS) {
+<mat-table-render
+  class="mat_table"
+  notFound="No Customer Available"
+  cls="{{ permissionClass }}"
+  [heading]="heading"
+  [noAddButton]="false"
+  [hideSearch]="true"
+  [hideFilter]="true"
+  [hideStatus]="false"
+  [hideAppointment]="false"
+  [placeholder]="placeholderText"
+  [Export]="false"
+  [exportButton]="false"
+  [listType]="'User'"
+  [filterRedDot]="filterRedDot"
+  [getFilterValue]="checkFormValue"
+  [selectedTableType]="_userService.userTableType"
+  (find)="paginationWithSearch($event, 0)"
+  (page)="paginationWithSearch($event, 1)"
+  (status)="changeStatus($event)"
+  (sort)="sortByListing($event)"
+  (filter)="filterApply($event)"
+  (export)="export()"
+  (edit_route)="onView($event)"
+  (userTableTypeChangeEvent)="userTableChanged($event)"
+>
+  <div role="filter">
+    <form [formGroup]="filterForm" class="filterForm">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header
+            ><h4 class="date-label">
+              <img
+                alt="status"
+                src="../../../../../assets/images/filter/status.png"
+              />
+              Status
+            </h4></mat-expansion-panel-header
+          >
+          <ng-template matExpansionPanelContent>
+            <mat-radio-group
+              formControlName="status"
+              (change)="subscribeToFilterFormChanges()"
+              color="primary"
+              labelPosition="after"
+              class="my-radio-group"
+            >
+              <mat-radio-button [value]="'ACTIVE'" class="my-radio-button"
+                ><span class="pointer">Active</span></mat-radio-button
+              >
+              <mat-radio-button [value]="'INACTIVE'" class="my-radio-button"
+                ><span class="pointer">Inactive</span></mat-radio-button
+              >
+            </mat-radio-group>
+          </ng-template>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header
+            ><h4 class="date-label">
+              <img
+                alt="status"
+                src="../../../../../assets/images/filter/date.png"
+              />
+              Account Type
+            </h4></mat-expansion-panel-header
+          >
+          <ng-template matExpansionPanelContent>
+            <mat-radio-group
+              formControlName="accountType"
+              (change)="subscribeToFilterFormChanges()"
+              color="primary"
+              labelPosition="after"
+              class="my-radio-group"
+            >
+              <mat-radio-button [value]="'PRO_USER'" class="my-radio-button"
+                ><span class="pointer">Pro</span></mat-radio-button
+              >
+              <mat-radio-button [value]="'BASIC_USER'" class="my-radio-button"
+                ><span class="pointer">Basic</span></mat-radio-button
+              >
+            </mat-radio-group>
+          </ng-template>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <h4 class="date-label">
+              <img
+                alt="filter_logo"
+                src="../../../../../assets/images/filter/date.png"
+              />
+              Registered On
+            </h4>
+          </mat-expansion-panel-header>
+          <ng-template matExpansionPanelContent>
+            <mat-form-field appearance="outline" class="date-field">
+              <mat-date-range-input
+                [rangePicker]="picker"
+                [dateFilter]="unavailableDates"
+              >
+                <input
+                  matStartDate
+                  placeholder="Select From"
+                  formControlName="fromDate"
+                  readonly
+                  (dateChange)="this.subscribeToFilterFormChanges()"
+                  (keydown)="dateInput($event)"
+                  autocomplete="off"
+                />
+                <input
+                  matEndDate
+                  placeholder="To Date"
+                  formControlName="toDate"
+                  readonly
+                  (keydown)="dateInput($event)"
+                  (dateChange)="this.subscribeToFilterFormChanges()"
+                  autocomplete="off"
+                />
+              </mat-date-range-input>
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="picker"
+              ></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+          </ng-template>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </form>
+  </div>
+</mat-table-render>
+} @else {
+<mat-table-render
+  class="mat_table"
+  notFound="No Business available"
+  cls="{{ permissionClass }}"
+  [heading]="heading"
+  [noAddButton]="false"
+  [hideSearch]="true"
+  [hideFilter]="true"
+  [hideStatus]="false"
+  [hideAppointment]="false"
+  [placeholder]="placeholderText"
+  [Export]="false"
+  [exportButton]="false"
+  [listType]="'Business'"
+  [filterRedDot]="filterRedDot"
+  [getFilterValue]="checkFormValue"
+  [selectedTableType]="_userService.userTableType"
+  (find)="paginationWithSearch($event, 0)"
+  (page)="paginationWithSearch($event, 1)"
+  (status)="changeStatus($event)"
+  (sort)="sortByListing($event)"
+  (filter)="filterApply($event)"
+  (export)="export()"
+  (edit_route)="onView($event)"
+  (userTableTypeChangeEvent)="userTableChanged($event)"
+>
+  <div role="filter">
+    <form [formGroup]="filterForm" class="filterForm">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header
+            ><h4 class="date-label">
+              <img
+                alt="status"
+                src="../../../../../assets/images/filter/status.png"
+              />
+              Status
+            </h4></mat-expansion-panel-header
+          >
+          <ng-template matExpansionPanelContent>
+            <mat-radio-group
+              formControlName="status"
+              (change)="subscribeToFilterFormChanges()"
+              color="primary"
+              labelPosition="after"
+              class="my-radio-group"
+            >
+              <mat-radio-button [value]="'ACTIVE'" class="my-radio-button"
+                ><span class="pointer">Active</span></mat-radio-button
+              >
+              <mat-radio-button [value]="'INACTIVE'" class="my-radio-button"
+                ><span class="pointer">Inactive</span></mat-radio-button
+              >
+            </mat-radio-group>
+          </ng-template>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <h4 class="date-label">
+              <img
+                alt="filter_logo"
+                src="../../../../../assets/images/filter/date.png"
+              />
+              Registered On
+            </h4>
+          </mat-expansion-panel-header>
+          <ng-template matExpansionPanelContent>
+            <mat-form-field appearance="outline" class="date-field">
+              <mat-date-range-input
+                [rangePicker]="picker"
+                [dateFilter]="unavailableDates"
+              >
+                <input
+                  matStartDate
+                  placeholder="Select From"
+                  formControlName="fromDate"
+                  readonly
+                  (dateChange)="this.subscribeToFilterFormChanges()"
+                  (keydown)="dateInput($event)"
+                  autocomplete="off"
+                />
+                <input
+                  matEndDate
+                  placeholder="To Date"
+                  formControlName="toDate"
+                  readonly
+                  (keydown)="dateInput($event)"
+                  (dateChange)="this.subscribeToFilterFormChanges()"
+                  autocomplete="off"
+                />
+              </mat-date-range-input>
+              <mat-datepicker-toggle
+                matIconSuffix
+                [for]="picker"
+              ></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+          </ng-template>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </form>
+  </div>
+</mat-table-render>
+}
